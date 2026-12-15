@@ -1,0 +1,35 @@
+---
+description: QE lab boundaries—app under test, scenarios, fixtures, Jira, and change hygiene
+alwaysApply: true
+---
+
+# QE AI Lab — Project Constraints
+
+## Application under test (read-only)
+
+- `server/` and `public/` are the **application under test**.
+- **Never** modify files under `server/` or `public/` to make a test pass.
+- Fix failures only in test code, fixtures, config, or automation—never by changing production app behavior for the sake of tests.
+
+## Test scenarios source of truth
+
+- `test_cases.xlsx` is the **only** authoritative source of test scenarios.
+- Implement **exactly** the scenarios defined there (e.g. the documented cases only).
+- **Do not** invent additional scenarios (e.g. no “third case” or extra edge cases unless they appear in `test_cases.xlsx`).
+
+## Test data and secrets
+
+- Test data lives in **JSON fixtures** (fixture files), not inline in spec files.
+- **Do not** hardcode test payloads, IDs, or guest-like data directly in spec/source files when a fixture should be used.
+- **Never** use real guest data, production credentials, API secrets, tokens, or other sensitive values anywhere in the repo (specs, fixtures, comments, or config).
+
+## Jira
+
+- Use only the Jira project **SAM1** — **(Example) Billing System Dev** for this lab. Create, update, comment on, transition, or close issues **only** in that project unless you explicitly ask to use a different project.
+- **Never** create, comment on, or close a Jira issue without **showing you the draft** first and getting explicit approval to submit.
+
+## Change discipline
+
+- Keep diffs **small** and focused on the task.
+- **Explain every changed file** in the summary (what changed and why).
+- **Ask before adding** new dependencies (packages, libraries, or tooling).
