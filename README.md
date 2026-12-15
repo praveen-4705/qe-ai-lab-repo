@@ -16,7 +16,7 @@ npm --version
 
 ```bash
 npm ci
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 ```
 
 ## Run the app
