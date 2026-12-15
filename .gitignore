@@ -1,5 +1,7 @@
 node_modules/
 test-results/
+blob-report/
+all-blob-reports/
 playwright-report/
 playwright/.cache/
 *.log
